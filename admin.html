@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard — WINER BONDA</title>
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <img src="assets/logo.jpeg" alt="WINER BONDA">
+        <span>Owner Dashboard</span>
+      </div>
+      <div class="top-actions">
+        <span class="user-badge" id="userBadge" hidden>👤 <span id="adminUsername">admin</span></span>
+        <button class="link-btn" id="changePassBtn" hidden type="button">Change password</button>
+        <button class="link-btn logout-btn" id="logoutBtn" hidden type="button">Log out</button>
+        <a class="link-btn" href="index.html">View shop →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN SECTION -->
+  <section id="loginSection" class="wrap login-wrap">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-icon">🔐</div>
+        <h2>Owner Sign In</h2>
+        <p class="hint">Enter your admin credentials to access the dashboard.</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div id="loginError" class="login-error" hidden></div>
+
+        <label class="field">
+          <span>Username</span>
+          <input type="text" id="loginUsername" placeholder="Enter username" autocomplete="username" required autofocus>
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password" required>
+        </label>
+
+        <button type="submit" class="btn-primary login-btn" id="loginSubmitBtn">Sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SECTION (Protected) -->
+  <div id="dashboardSection" hidden>
+    <nav class="tabs wrap">
+      <button class="tab active" data-tab="products">Products</button>
+      <button class="tab" data-tab="reservations">
+        Reservations
+        <span class="badge" id="newBadge" hidden>0</span>
+      </button>
+    </nav>
+
+    <main class="wrap">
+
+      <!-- PRODUCTS -->
+      <section id="panel-products">
+        <div class="panel-head">
+          <div>
+            <h1>Products</h1>
+            <p class="hint">Everything in your shop. Add, change, hide or remove items.</p>
+          </div>
+          <button class="btn-primary" id="addProductBtn">+ Add product</button>
+        </div>
+
+        <div class="form-card" id="productForm" hidden>
+          <h2 id="formTitle">Add a new product</h2>
+          <div class="form-grid">
+            <label class="field">
+              <span>Product name</span>
+              <input type="text" id="pName" placeholder="Example: Baggy Blue Jeans">
+            </label>
+            <label class="field">
+              <span>Category</span>
+              <select id="pCatalog">
+                <option value="Jeans">Jeans</option>
+                <option value="Hoody">Hoody</option>
+                <option value="Tuta">Tuta</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Price (ETB)</span>
+              <input type="number" id="pPrice" min="0" placeholder="Example: 1200">
+            </label>
+          </div>
+
+          <label class="field field-photo">
+            <span>Product photo</span>
+            <div class="upload-box">
+              <input type="file" id="pImage" accept="image/*">
+              <img id="pPreview" class="preview" alt="" hidden>
+            </div>
+          </label>
+          <div class="form-actions">
+            <button class="btn-primary" id="saveProductBtn">Save product</button>
+            <button class="btn-plain" id="cancelProductBtn">Cancel</button>
+          </div>
+        </div>
+
+        <div id="productList" class="stack"></div>
+      </section>
+
+      <!-- RESERVATIONS -->
+      <section id="panel-reservations" hidden>
+        <div class="panel-head">
+          <div>
+            <h1>Reservations</h1>
+            <p class="hint">Who reserved what. Change the status as things happen.</p>
+          </div>
+        </div>
+
+        <div class="status-stats" id="statusStats"></div>
+
+        <div class="form-card" style="margin-bottom:16px;">
+          <div class="form-grid">
+            <label class="field" style="grid-column: 1 / -1;">
+              <span>Search reservations (by name, phone number or code)</span>
+              <input type="text" id="resSearch" placeholder="Type name, phone number or code...">
+            </label>
+          </div>
+        </div>
+
+        <div id="reservationList" class="stack"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- CHANGE PASSWORD MODAL -->
+  <div id="changePassModal" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Change Password</h2>
+        <button type="button" class="modal-close" id="closePassModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <form id="changePassForm">
+        <div id="changePassError" class="login-error" hidden></div>
+        <label class="field" style="margin-bottom: 14px;">
+          <span>Current Password</span>
+          <input type="password" id="currentPassInput" required placeholder="Enter current password">
+        </label>
+        <label class="field" style="margin-bottom: 18px;">
+          <span>New Password</span>
+          <input type="password" id="newPassInput" required minlength="4" placeholder="Enter new password (min 4 characters)">
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="savePassBtn">Update password</button>
+          <button type="button" class="btn-plain" id="cancelPassModalBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PAYMENT SCREENSHOT REVIEW MODAL -->
+  <div id="screenshotModal" class="modal-overlay" hidden>
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <h2>Review Payment Screenshot</h2>
+          <p class="hint" id="shotModalRef" style="font-size:0.85rem; margin-top:2px;"></p>
+        </div>
+        <button type="button" class="modal-close" id="closeShotModalBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="shot-preview-container">
+        <img id="shotModalImg" src="" alt="Payment screenshot" class="shot-full-img">
+        <div id="shotModalNoImg" class="empty" hidden>No screenshot was uploaded for this reservation.</div>
+      </div>
+
+      <div class="shot-details-card" id="shotModalDetails"></div>
+
+      <div class="shot-actions-bar">
+        <button type="button" class="btn-primary" id="shotConfirmBtn">✅ Confirm Payment</button>
+        <button type="button" class="btn-danger" id="shotCancelBtn">❌ Cancel (Invalid Screenshot)</button>
+        <button type="button" class="btn-plain" id="shotDismissBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANCEL RESERVATION CONFIRMATION MODAL -->
+  <div id="cancelReservationModal" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Cancel Reservation</h2>
+        <button type="button" class="modal-close" id="closeCancelModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="cancel-modal-prompt">
+        <p>Cancel reservation <strong id="cancelTargetRef">WB-000000</strong> for <strong id="cancelTargetItem">Piece</strong>?</p>
+        <div class="cancel-alert-box">
+          💡 <strong>This clothing piece will immediately become available in the shop again</strong> so other customers can reserve it.
+        </div>
+      </div>
+      <form id="cancelReservationForm">
+        <label class="field" style="margin-bottom: 16px;">
+          <span>Reason for Cancellation</span>
+          <select id="cancelReasonSelect">
+            <option value="Invalid payment screenshot (not a receipt)">Invalid payment screenshot (not a receipt)</option>
+            <option value="Fake screenshot / no transfer found">Fake screenshot / no transfer found</option>
+            <option value="Wrong transfer amount">Wrong transfer amount</option>
+            <option value="Customer requested cancellation">Customer requested cancellation</option>
+            <option value="Other">Other reason...</option>
+          </select>
+        </label>
+        <label class="field" id="cancelCustomReasonWrap" style="margin-bottom: 18px;" hidden>
+          <span>Specify Reason</span>
+          <input type="text" id="cancelCustomReasonInput" placeholder="Enter reason...">
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn-danger" id="confirmCancelReservationBtn">Yes, Cancel & Release Piece</button>
+          <button type="button" class="btn-plain" id="abortCancelModalBtn">Keep Reservation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- OWNER PRODUCT PHOTO VIEWER MODAL -->
+  <div id="adminPhotoViewerModal" class="modal-overlay" hidden>
+    <div class="modal-card modal-card-wide admin-viewer-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="adminViewerTitle">Product Photo</h2>
+          <p class="hint" id="adminViewerSubtitle" style="font-size:0.85rem; margin-top:2px;"></p>
+        </div>
+        <button type="button" class="modal-close" id="closeAdminViewerBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="shot-preview-container">
+        <img id="adminViewerImg" src="" alt="Product photo" class="shot-full-img">
+      </div>
+
+      <div class="shot-details-card" id="adminViewerDetails"></div>
+
+      <div class="shot-actions-bar">
+        <button type="button" class="btn-primary" id="adminViewerEditBtn">✏️ Edit Product</button>
+        <button type="button" class="btn-plain" id="adminViewerToggleBtn">👁️ Toggle Visibility</button>
+        <a id="adminViewerShopLink" href="/" target="_blank" rel="noopener" class="btn-plain" style="text-decoration:none; display:inline-flex; align-items:center;">🛒 View in Shop</a>
+        <button type="button" class="btn-danger" id="adminViewerDeleteBtn">🗑️ Delete Product</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

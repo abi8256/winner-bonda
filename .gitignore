@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets
+.env
+data/sessions.json
+
+# Temporary files
+*.tmp
+*.log
+
+# OS generated files
+Thumbs.db
+.DS_Store

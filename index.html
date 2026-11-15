@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WINER BONDA — Clothing Store</title>
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="announcement">
+    <span>Reserve online — pay in full or half</span>
+    <span class="dot">•</span>
+    <span>Pick up in store</span>
+    <span class="dot">•</span>
+    <span>+251 951 182 121</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo"><img src="assets/logo.jpeg" alt="WINER BONDA logo"></a>
+      <nav class="nav">
+        <a href="#how">How it works</a>
+        <a href="#jeans">Jeans</a>
+        <a href="#hoody">Hoody</a>
+        <a href="#tuta">Tuta</a>
+        <a href="#" class="nav-btn" data-open-reserve>Reserve</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">Local clothing store — est. in your city</p>
+      <h1>New pieces,<br>ready to reserve.</h1>
+      <p class="hero-sub">Jeans, hoodies and tutas curated for everyday wear. Find your fit, reserve it in seconds, and pay in full or half.</p>
+      <div class="hero-actions">
+        <a href="#jeans" class="btn">View the Collection</a>
+        <a href="#how" class="btn btn-ghost">How it works</a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <i></i>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Jeans</span><b>✦</b><span>Hoody</span><b>✦</b><span>Tuta</span><b>✦</b><span>Reserve Now</span><b>✦</b>
+      <span>Jeans</span><b>✦</b><span>Hoody</span><b>✦</b><span>Tuta</span><b>✦</b><span>Reserve Now</span><b>✦</b>
+      <span>Jeans</span><b>✦</b><span>Hoody</span><b>✦</b><span>Tuta</span><b>✦</b><span>Reserve Now</span><b>✦</b>
+      <span>Jeans</span><b>✦</b><span>Hoody</span><b>✦</b><span>Tuta</span><b>✦</b><span>Reserve Now</span><b>✦</b>
+    </div>
+  </div>
+
+  <main>
+
+    <section id="how" class="how container">
+      <p class="section-index">01 — How it works</p>
+      <h2 class="display">Reserve in <em>four steps.</em></h2>
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">01</span>
+          <h3>Pick your piece</h3>
+          <p>Browse jeans, hoody or tuta below and press “Reserve” on the one you want.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">02</span>
+          <h3>Leave your number and name</h3>
+          <p>Fill the short form right on the spot — your name and phone number is all we need.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">03</span>
+          <h3>Pay full or half, send the screenshot</h3>
+          <p>Choose whether you pay the full price or half, then attach your payment screenshot with the form.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">04</span>
+          <h3>We confirm, you collect</h3>
+          <p>We call you to confirm the reservation, and your piece waits for you in store.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="jeans" class="catalog container">
+      <div class="catalog-head">
+        <p class="section-index">02 — Catalog</p>
+        <h2 class="display">Jeans</h2>
+      </div>
+      <div class="grid" data-catalog="Jeans"></div>
+    </section>
+
+    <section id="hoody" class="catalog container">
+      <div class="catalog-head">
+        <p class="section-index">03 — Catalog</p>
+        <h2 class="display">Hoody</h2>
+      </div>
+      <div class="grid" data-catalog="Hoody"></div>
+    </section>
+
+    <section id="tuta" class="catalog container">
+      <div class="catalog-head">
+        <p class="section-index">04 — Catalog</p>
+        <h2 class="display">Tuta</h2>
+      </div>
+      <div class="grid" data-catalog="Tuta"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-wordmark">WINER BONDA</p>
+      <div class="footer-meta">
+        <img class="footer-mark" src="assets/mark.png" alt="">
+        <p>Address: 22 Golagul Building, Behind Kiamid College, Ground 06</p>
+        <p>Call us: +251 951 182 121</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="reserveModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close aria-label="Close">&times;</button>
+      <p class="section-index">Reservation</p>
+      <h2 id="modalTitle" class="modal-title">Reserve your piece</h2>
+
+      <form id="reserveForm" class="form modal-form" novalidate>
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="+251 9XX XXX XXX" required>
+        </div>
+
+        <div class="field">
+          <label for="item">Your Piece</label>
+          <select id="item" name="item" required>
+            <option value="">Select a clothe</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Payment</label>
+          <div class="pay-options">
+            <label class="pay-card">
+              <input type="radio" name="payment" value="Full payment" checked>
+              <span class="pay-title">Pay Full</span>
+              <span class="pay-desc">Whole price at once</span>
+            </label>
+            <label class="pay-card">
+              <input type="radio" name="payment" value="Half payment">
+              <span class="pay-title">Pay Half</span>
+              <span class="pay-desc">Half now, half at pickup</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="screenshot">Payment Screenshot</label>
+          <input type="file" id="screenshot" name="screenshot" accept="image/*">
+          <span class="file-note" id="fileNote">Attach the screenshot of your payment</span>
+        </div>
+
+        <button type="submit" class="btn btn-block">Send Reservation</button>
+        <p id="formMsg" class="msg" hidden></p>
+      </form>
+
+      <div class="reserve-success" id="reserveSuccess" hidden>
+        <p class="section-index">Reservation received</p>
+        <div class="code-box">
+          <span class="code-label">Your reservation code</span>
+          <strong class="code-value" id="successRef">—</strong>
+          <button type="button" class="btn code-copy" id="copyCodeBtn">Copy code</button>
+        </div>
+        <ul class="success-list" id="successDetails"></ul>
+        <p class="success-note">Show this code to the owner when you come to collect your piece. We will call you to confirm.</p>
+        <button type="button" class="btn btn-ghost btn-block" data-close>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT PHOTO VIEWER MODAL (FOR CUSTOMERS) -->
+  <div class="modal image-viewer-modal" id="productViewModal" hidden>
+    <div class="modal-backdrop" data-close-viewer></div>
+    <div class="viewer-card" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+      <div class="viewer-top-bar">
+        <span class="viewer-catalog-badge" id="viewerCatalogBadge">JEANS</span>
+        <button type="button" class="viewer-close" data-close-viewer aria-label="Close">&times;</button>
+      </div>
+
+      <div class="viewer-img-container">
+        <img id="viewerImg" src="" alt="Product image" class="viewer-img">
+        <span class="viewer-zoom-hint">🔍 Tap image to zoom</span>
+      </div>
+
+      <div class="viewer-info-sheet">
+        <div class="viewer-header">
+          <div class="viewer-meta">
+            <h2 id="viewerTitle" class="viewer-title">Product Name</h2>
+            <p id="viewerPrice" class="viewer-price">0 ETB</p>
+          </div>
+          <div id="viewerStatusBadge"></div>
+        </div>
+
+        <p class="viewer-note">✨ Only 1 original piece available. Once reserved, it is held for you.</p>
+
+        <!-- Customer Action Options -->
+        <div class="viewer-actions">
+          <button type="button" class="btn btn-primary viewer-reserve-btn" id="viewerReserveBtn">
+            🛒 Reserve this piece
+          </button>
+          
+          <div class="viewer-secondary-actions">
+            <a href="https://t.me/+251951182121" target="_blank" rel="noopener" class="viewer-btn-opt" id="viewerTelegramBtn">
+              💬 Order on Telegram
+            </a>
+            <a href="tel:+251951182121" class="viewer-btn-opt" id="viewerCallBtn">
+              📞 Call Store
+            </a>
+            <button type="button" class="viewer-btn-opt" id="viewerShareBtn">
+              🔗 Share Piece
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

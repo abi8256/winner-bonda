@@ -1,0 +1,9 @@
+{
+  "name": "winer-bonda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WINER BONDA clothing store with owner dashboard",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
